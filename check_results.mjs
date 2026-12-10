@@ -6,7 +6,9 @@ const index = (p,n) => {
   assert.equal(rows.length,n,p); assert.equal(m.size,n,p); return m;
 };
 const gold=index('audit/ai_reference',12);
+const human=index('data/submission/final_annotations',12);
 const metrics=JSON.parse(readFileSync('reports/metrics.json','utf8'));
+const aliases=JSON.parse(readFileSync('reports/evidence_aliases.json','utf8'));
 const agent=index('data/submission/agent_raw',12);
 for(const key of ['llm_raw','agent_raw']){
   const pred=index('data/submission/'+key,12);
@@ -23,6 +25,29 @@ for(const key of ['llm_raw','agent_raw']){
   assert.equal(hits+'/'+selected,expected.precision);
   assert.equal(hits+'/'+total,expected.recall);
   console.log(key,correct+'/12','precision',expected.precision,'recall',expected.recall);
+}
+for(const key of ['llm_raw','agent_raw']){
+  const pred=index('data/submission/'+key,12);
+  let correct=0,hits=0,selected=0,total=0;
+  for(const [id,g] of human){
+    const r=pred.get(id);
+    correct+=Number(g.verdict===r.verdict);
+    const refs=new Set(r.predicted_eids.map(x=>aliases[x] ?? 'legacy:'+x));
+    hits+=g.supporting_eids.filter(x=>refs.has(x)).length;
+    selected+=refs.size;total+=g.supporting_eids.length;
+  }
+  const expected=metrics[key].vs_human;
+  assert.equal(correct+'/12',expected.accuracy);
+  assert.equal(hits+'/'+selected,expected.precision);
+  assert.equal(hits+'/'+total,expected.recall);
+  console.log(key,'vs human',correct+'/12','precision',expected.precision,'recall',expected.recall);
+}
+const reviews=index('data/submission/reviews',12);
+for(const [id,g] of human){
+  const review=reviews.get(id);
+  assert.equal(review.agreed,true,id);
+  assert.equal(review.reviewer_id,g.reviewer_id,id);
+  assert.notEqual(g.annotator_id,g.reviewer_id,id);
 }
 const variants=index('data/robustness/predictions',16);
 const pairs=lines('data/robustness/manifest');

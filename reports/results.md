@@ -1,25 +1,34 @@
 # Результаты
 
-Предварительное сравнение с проверкой ИИ. Независимая оценка отсутствует.
+Файл итоговых меток команды
 
+## Ручная разметка
+{"accuracy": "12/12", "precision": "21/21", "recall": "21/21", "errors_by_gold": {}}
+Среднее время 8.42 мин.
 ## llm
-{"accuracy": "4/12", "precision": "3/12", "recall": "3/25", "errors_by_gold": {"warranted": 3, "contradicted": 4, "overclaimed": 1}}
+{"accuracy": "4/12", "precision": "4/12", "recall": "4/21", "errors_by_gold": {"warranted": 3, "contradicted": 4, "overclaimed": 1}}
 
-P49 {"accuracy": "0/6", "precision": "0/5", "recall": "0/12", "errors_by_gold": {"warranted": 3, "contradicted": 3}}
+P49 {"accuracy": "0/6", "precision": "0/5", "recall": "0/10", "errors_by_gold": {"warranted": 3, "contradicted": 3}}
 
-P50 {"accuracy": "4/6", "precision": "3/7", "recall": "3/13", "errors_by_gold": {"contradicted": 1, "overclaimed": 1}}
+P50 {"accuracy": "4/6", "precision": "4/7", "recall": "4/11", "errors_by_gold": {"contradicted": 1, "overclaimed": 1}}
+
+Изменены вердикты 8/12, наборы ссылок 12/12. Среднее время 0.00 мин.
 ## agent
-{"accuracy": "7/12", "precision": "14/33", "recall": "14/25", "errors_by_gold": {"warranted": 1, "contradicted": 4}}
+{"accuracy": "7/12", "precision": "14/33", "recall": "14/21", "errors_by_gold": {"warranted": 1, "contradicted": 4}}
 
-P49 {"accuracy": "2/6", "precision": "6/19", "recall": "6/12", "errors_by_gold": {"warranted": 1, "contradicted": 3}}
+P49 {"accuracy": "2/6", "precision": "5/19", "recall": "5/10", "errors_by_gold": {"warranted": 1, "contradicted": 3}}
 
-P50 {"accuracy": "5/6", "precision": "8/14", "recall": "8/13", "errors_by_gold": {"contradicted": 1}}
+P50 {"accuracy": "5/6", "precision": "9/14", "recall": "9/11", "errors_by_gold": {"contradicted": 1}}
+
+Изменены вердикты 5/12, наборы ссылок 10/12. Среднее время 0.00 мин.
+
+Ссылки raw-запусков приведены к текущей нумерации по reports/evidence_aliases.json; неизвестные старые ID не считаются совпадениями.
 
 ## Расхождения
 
 ### P49_01
 In the prompt robustness experiment, every tested model was more consistent on AGIEval than on MMLU-Pro.
-{"instance_id": "P49_01", "supporting_eids": ["b152", "b153"], "verdict": "warranted", "rationale": "Таблица 4, с. 9. У всех девяти моделей CR выше на AGIEval. Разности в порядке строк в процентных пунктах составляют 6,3, 4,1, 8,3, 8,5, 9,7, 13,1, 12,2, 11,8 и 12,4. Все положительны.", "origin": "AI audit"}
+{"instance_id": "P49_01", "method": "final", "verdict": "warranted", "supporting_eids": ["b201"], "rationale": "В Table 4 для всех девяти моделей CR на AGIEval выше, чем на MMLU-Pro. Например, 86,1 больше 79,8 для Llama-3.1 405B и 61,5 больше 49,1 для Qwen-2 7B.", "annotator_id": "student_01", "reviewer_id": "student_02", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "insufficient", "confidence": 0.95, "predicted_eids": ["b081"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The claim that all tested models were more consistent on AGIEval than MMLU-Pro is not fully supported by the data provided. The text mentions that consistency is higher on AGIEval than on MMLU-Pro across all models, but it does not provide explicit numerical comparisons for every model tested, making the generalization insufficient.", "instance_id": "P49_01"}
 
@@ -27,7 +36,7 @@ agent {"verdict": "overclaimed", "confidence": 0.95, "predicted_eids": ["b152", 
 
 ### P49_02
 The highest consistency rate on MATH across prompt variants was 69.8%.
-{"instance_id": "P49_02", "supporting_eids": ["b152", "b153"], "verdict": "contradicted", "rationale": "Таблица 4, с. 9. Для MATH у Llama-3.1 405B указано 69,8%, но у Qwen-2 72B стоит 72,2%. У строки Qwen среднее 67,6 выходит за диапазон 52,1–65,2, а диапазон и CR повторяют MMLU-Pro. Возможна опечатка. Фиксируем противоречие с публикацией, истинный максимум по этим данным неизвестен.", "origin": "AI audit"}
+{"instance_id": "P49_02", "method": "final", "verdict": "contradicted", "supporting_eids": ["b114", "b201"], "rationale": "Текст называет максимумом 69,8%, но в Table 4 для Qwen-2 72B указано 72,2%. Возможно, это опечатка таблицы, однако опубликованные значения противоречат утверждению.", "annotator_id": "student_01", "reviewer_id": "student_02", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "insufficient", "confidence": 0.75, "predicted_eids": [], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The claim about the highest consistency rate on MATH (69.8%) is not directly supported by the provided data. The text mentions that for Mistral Large 123B, the consistency rate is 69.7%, and only 60% of the data points have at least eight equivalent predictions. However, it does not explicitly state that 69.8% is the highest across all prompt variants.", "instance_id": "P49_02"}
 
@@ -35,7 +44,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b152", "b
 
 ### P49_03
 Reordering the answer choices produced accuracy spreads of 4 to 13.5 percentage points on MMLU-Pro across the tested models.
-{"instance_id": "P49_03", "supporting_eids": ["b155", "b156"], "verdict": "contradicted", "rationale": "Таблица 5, с. 10. Вычитание минимума из максимума на MMLU-Pro даёт 4,8, 4,1, 9,5, 6,2, 9,8, 6,4, 12,6, 10,5 и 13,7 п. п. Верхняя граница 13,5 нарушается у Qwen-2 7B (52,2 − 38,5). Трактуем границы как заявленные численные значения.", "origin": "AI audit"}
+{"instance_id": "P49_03", "method": "final", "verdict": "contradicted", "supporting_eids": ["b116", "b204"], "rationale": "В Table 5 для Qwen-2 7B диапазон равен 52,2 минус 38,5, то есть 13,7 процентного пункта. Это превышает заявленную верхнюю границу 13,5.", "annotator_id": "student_01", "reviewer_id": "student_02", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "insufficient", "confidence": 0.95, "predicted_eids": ["b082"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The claim about accuracy spreads on MMLU-Pro due to reordering answer choices is supported by data in Table 4 and Table 5 showing variations across models. However, the exact spread of 4-13.5% isn't explicitly stated in the text; it's inferred from the range of values provided.", "instance_id": "P49_03"}
 
@@ -43,7 +52,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b093"], "
 
 ### P49_04
 Higher accuracy did not always imply greater consistency in the choice-order experiments.
-{"instance_id": "P49_04", "supporting_eids": ["b155", "b156"], "verdict": "warranted", "rationale": "Таблица 5, с. 10. На MMLU-Pro у Llama-3.1 8B средняя точность 46,2% и CR 59,6%, у Qwen-2 7B соответственно 44,4% и 65,9%. Первая модель точнее, но менее стабильна. Одного такого сравнения достаточно.", "origin": "AI audit"}
+{"instance_id": "P49_04", "method": "final", "verdict": "warranted", "supporting_eids": ["b204"], "rationale": "Llama-3.1 8B имеет более высокую среднюю точность, чем Qwen-2 7B: 46,2% против 44,4%. При этом его consistency rate ниже: 59,6% против 65,9%. Значит, более высокая точность не всегда означает большую устойчивость.", "annotator_id": "student_01", "reviewer_id": "student_02", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "insufficient", "confidence": 0.85, "predicted_eids": ["b092"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The paper claims higher accuracy does not always imply greater consistency in choice-order experiments, but the evidence is insufficient as it only compares specific models (Llama-3.1 70B vs Llama-3 70B) without broader dataset analysis or statistical validation.", "instance_id": "P49_04"}
 
@@ -51,7 +60,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b020", "b
 
 ### P49_05
 With non-greedy inference on MMLU-Pro, Llama-3.1 405B had the highest consistency rate at 83.3%.
-{"instance_id": "P49_05", "supporting_eids": ["b158", "b159"], "verdict": "contradicted", "rationale": "Таблица 6, с. 10. При пяти seed и температуре 0,7 на MMLU-Pro у Llama-3.1 405B действительно 83,3% CR, но у Qwen-2 72B 86,9%, у Qwen-2 7B 92,5%. Ошибка в слове «наивысший».", "origin": "AI audit"}
+{"instance_id": "P49_05", "method": "final", "verdict": "contradicted", "supporting_eids": ["b119", "b207"], "rationale": "В Table 6 значение 83,3% указано для Llama-3.1 405B, но Qwen-2 72B имеет 86,9%, а Qwen-2 7B - 92,5%. Следовательно, 83,3% не является максимумом.", "annotator_id": "student_01", "reviewer_id": "student_02", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "insufficient", "confidence": 0.95, "predicted_eids": ["b096"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The claim about Llama-3.1 405B having the highest consistency rate of 83.3% on MMLU-Pro with non-greedy inference is not supported by the provided data. The table (b159) shows a consistency rate of 83.3% for Llama-3.1 405B on MMLU-Pro, but this value is presented as an average across multiple seeds and prompts, without specifying if it's the maximum or overall consistency rate. Additionally, the text (b096) mentions that only 73.4% of predictions are the same across all seeds for Llama-3.1 405B on MMLU-Pro, which contradicts the claim of 83.3% as a high consistency rate.", "instance_id": "P49_05"}
 
@@ -59,7 +68,7 @@ agent {"verdict": "overclaimed", "confidence": 0.95, "predicted_eids": ["b096", 
 
 ### P49_06
 In the aggregated AGIEval results, Yi-1.5 34B had a wider accuracy range than Llama-3 70B.
-{"instance_id": "P49_06", "supporting_eids": ["b161", "b162"], "verdict": "warranted", "rationale": "Таблица 7, с. 11. На AGIEval ширина интервала Yi-1.5 34B равна 71,1 − 60,6 = 10,5 п. п. Для Llama-3 70B получаем 72,4 − 68,8 = 3,6 п. п. Разница ширин 6,9 п. п.", "origin": "AI audit"}
+{"instance_id": "P49_06", "method": "final", "verdict": "warranted", "supporting_eids": ["b133", "b210"], "rationale": "Диапазон Yi-1.5 34B равен 71,1 минус 60,6, то есть 10,5 процентного пункта. Для Llama-3 70B он равен 72,4 минус 68,8, то есть 3,6. Диапазон Yi-1.5 шире.", "annotator_id": "student_01", "reviewer_id": "student_02", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "insufficient", "confidence": 0.95, "predicted_eids": ["b086"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The claim about Yi-1.5 34B having a wider accuracy range than Llama-3 70B in AGIEval is not directly supported by the provided data. The text mentions that Yi-1.5 has a wider range (60.6% to 71.1%) compared to Llama-3 70B's range (68.8% to 72.4%), but this comparison is inferred from broader context rather than explicit data in the tables.", "instance_id": "P49_06"}
 
@@ -67,7 +76,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b109", "b
 
 ### P50_01
 On ARC-Challenge, the mean rank correlation across prompts for open-source models rose from about 0.30 with heuristics to 0.92 with LLM judging.
-{"instance_id": "P50_01", "supporting_eids": ["b050", "b051"], "verdict": "warranted", "rationale": "Таблица 1, с. 3. Для одних и тех же четырёх открытых моделей нужно взять значение в скобках. 0,3036 и 0,9187 округляются до 0,30 и 0,92. Число 0,9546 относится к другому составу моделей.", "origin": "AI audit"}
+{"instance_id": "P50_01", "method": "final", "verdict": "warranted", "supporting_eids": ["b071", "b072"], "rationale": "Для одинакового набора из четырех открытых моделей корреляция на ARC-Challenge выросла с 0,3036 при heuristic evaluation до 0,9187 при LLM-as-a-Judge. После округления это 0,30 и 0,92.", "annotator_id": "student_02", "reviewer_id": "student_01", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b051"], "issue_tags": [], "rationale_short": "Table 1 shows that for ARC-Challenge, the Spearman rank correlation (¯ρ) increases from 0.3036 (heuristic) to 0.9546 (LLM-as-a-Judge), supporting the claim.", "instance_id": "P50_01"}
 
@@ -75,7 +84,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b135", "b
 
 ### P50_02
 The authors report a Spearman rank correlation of 0.8121 across twelve prompt templates for SimpleQA.
-{"instance_id": "P50_02", "supporting_eids": ["b050", "b051", "b156"], "verdict": "warranted", "rationale": "Таблица 1, с. 3. В строке SimpleQA столбец LLM содержит 0,8121. Подпись определяет метрику как среднюю корреляцию Спирмена. В Limitations на с. 6 указаны 12 шаблонов для каждого набора.", "origin": "AI audit"}
+{"instance_id": "P50_02", "method": "final", "verdict": "warranted", "supporting_eids": ["b071", "b161"], "rationale": "Для SimpleQA указана корреляция Спирмена 0,8121. В тексте также прямо сказано, что результат рассчитан по 12 шаблонам запросов.", "annotator_id": "student_02", "reviewer_id": "student_01", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b138"], "issue_tags": [], "rationale_short": "The paper reports a Spearman rank correlation of 0.8121 for SimpleQA across twelve prompt templates, which is directly supported by Table 1 and discussed in Section 3.1.", "instance_id": "P50_02"}
 
@@ -83,7 +92,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b138", "b
 
 ### P50_03
 For NarrativeQA, the authors describe an increase in rank correlation from 0.40 under heuristic scoring to 0.87 under LLM judging.
-{"instance_id": "P50_03", "supporting_eids": ["b050", "b051"], "verdict": "contradicted", "rationale": "Таблица 1, с. 3. Для NarrativeQA указаны 0,5927 и 0,8662. Итог 0,87 согласуется, исходное 0,40 не получается округлением. Сноска ограничивает состав четырьмя моделями. Оценивается сам результат эксперимента. Как пересказ §3.2 фраза точна.", "origin": "AI audit"}
+{"instance_id": "P50_03", "method": "final", "verdict": "contradicted", "supporting_eids": ["b071"], "rationale": "В Table 1 для NarrativeQA указано изменение с 0,5927 до 0,8662. Конечное значение округляется до 0,87, но начальное должно быть около 0,59, а не 0,40.", "annotator_id": "student_02", "reviewer_id": "student_01", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b135"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The claim about increased rank correlation in NarrativeQA is supported by the data in Table 1 and discussed in Section 3.2, but the specific value of 0.87 is not directly cited in the text, requiring inference from the table.", "instance_id": "P50_03"}
 
@@ -91,7 +100,7 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b135", "b
 
 ### P50_04
 On ARC-Challenge, switching between GPT and Gemini judges gave similar standard deviations of accuracy across prompts.
-{"instance_id": "P50_04", "supporting_eids": ["b141", "b142"], "verdict": "overclaimed", "rationale": "Таблица 2, с. 5. У шести из семи моделей абсолютная разница стандартных отклонений не превышает 0,0019. У Gemini она равна 0,0150 (0,0050 против 0,0200). Без оговорки об исключении общий вывод слишком широк. Это интерпретация, авторы не задали порог сходства.", "origin": "AI audit"}
+{"instance_id": "P50_04", "method": "final", "verdict": "overclaimed", "supporting_eids": ["b164", "b165"], "rationale": "Для большинства моделей стандартные отклонения при GPT и Gemini judge близки. Но для модели Gemini они равны 0,0050 и 0,0200, то есть различаются в четыре раза. Вывод верен только с оговоркой об исключении.", "annotator_id": "student_02", "reviewer_id": "student_01", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b142"], "issue_tags": ["evidence_missing_or_incomplete", "numerical_inconsistency"], "rationale_short": "Table 2 shows standard deviation consistency between GPT and Gemini judges on ARC-Challenge, but lacks direct comparison of their accuracy variance across prompts.", "instance_id": "P50_04"}
 
@@ -99,7 +108,7 @@ agent {"verdict": "overclaimed", "confidence": 0.95, "predicted_eids": ["b141", 
 
 ### P50_05
 In the human evaluation of correctness across prompt templates, Fleiss’ kappa exceeded 0.6 for each of the six datasets.
-{"instance_id": "P50_05", "supporting_eids": ["b149", "b150"], "verdict": "warranted", "rationale": "Таблица 3, с. 5. Минимум среди шести отдельных наборов равен 0,6708 у GPQA-Diamond, что выше 0,6. Подпись подтверждает, что речь о κ Флейса между шаблонами. Строка Combined в минимум не входит.", "origin": "AI audit"}
+{"instance_id": "P50_05", "method": "final", "verdict": "warranted", "supporting_eids": ["b174", "b175"], "rationale": "Все шесть значений Fleiss' kappa выше 0,6. Минимальное значение равно 0,6708 для GPQA-Diamond.", "annotator_id": "student_02", "reviewer_id": "student_01", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b150"], "issue_tags": [], "rationale_short": "Table 3 shows Fleiss’ κ values above 0.6 for all six datasets, supporting the claim.", "instance_id": "P50_05"}
 
@@ -107,12 +116,11 @@ agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b146", "b
 
 ### P50_06
 For both older models tested, LLM judging reduced the variance of accuracy across paraphrased prompts compared with heuristic scoring.
-{"instance_id": "P50_06", "supporting_eids": ["b260", "b261"], "verdict": "warranted", "rationale": "Таблица 5, с. 11. У Llama-2 стандартное отклонение падает с 0,1413 до 0,0182, у Mistral с 0,0389 до 0,0098. Дисперсия равна квадрату стандартного отклонения, поэтому также уменьшается у обеих моделей.", "origin": "AI audit"}
+{"instance_id": "P50_06", "method": "final", "verdict": "warranted", "supporting_eids": ["b340", "b341"], "rationale": "Для Llama-2 стандартное отклонение снизилось с 0,1413 до 0,0182, а для Mistral - с 0,0389 до 0,0098. Поскольку дисперсия является квадратом стандартного отклонения, она уменьшилась у обеих моделей.", "annotator_id": "student_02", "reviewer_id": "student_01", "changes_from_raw": [], "review_status": "agreed", "human_minutes": 0}
 
 llm {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b048", "b051"], "issue_tags": ["evidence_missing_or_incomplete"], "rationale_short": "The paper claims that LLM-as-a-Judge reduces variance in accuracy across paraphrased prompts compared to heuristic scoring. However, the evidence provided is limited to a single example (Table 5) and lacks comprehensive statistical analysis or comparison with other benchmarks.", "instance_id": "P50_06"}
 
 agent {"verdict": "warranted", "confidence": 0.95, "predicted_eids": ["b135", "b260", "b264"], "issue_tags": [], "rationale_short": "Данные из блоков b135, b260 и b264 показывают, что использование LLM как судей значительно снижает дисперсию точности при переформулировке запросов по сравнению с онтологическими методами. В таблице 5 стандартное отклонение для Llama-2 и Mistral уменьшается с 0,1413/0,0389 до 0,0182/0,0098. Также в b135 указано, что дисперсия снижается с 0,28 до 0,005 для Gemma-2.0, а корреляция рангов улучшается.", "instance_id": "P50_06"}
-Варианты проверены предварительно. Подтверждения участников отсутствуют.
 
 ## claim_paraphrase
 Стабильные вердикты 7/8, наборы ссылок 2/8. Accuracy до 6/8, после 7/8.

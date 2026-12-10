@@ -4,7 +4,7 @@ from run import run
 from src.paper_loader import *
 from src.validation import check
 from src.retrieval import retrieve
-from compare import report
+from compare import report,canonical_prediction
 from scripts.score import score
 
 def fake(payload):
@@ -34,6 +34,9 @@ class Project(unittest.TestCase):
         g={'a':dict(verdict='warranted',supporting_eids=['b1','b2'])}
         p={'a':dict(verdict='warranted',predicted_eids=['b2'])}
         self.assertEqual(score(g,p)['recall'],'1/2')
+    def test_legacy_evidence_aliases(self):
+        r=canonical_prediction(dict(verdict='warranted',predicted_eids=['b050','b999']))
+        self.assertEqual(r['predicted_eids'],['b071','legacy:b999'])
     def test_pipeline_with_fixture(self):
         old=Path.cwd()
         with tempfile.TemporaryDirectory() as d:

@@ -13,6 +13,11 @@
         "contradicted": 4,
         "overclaimed": 1
       }
+    },
+    "vs_human": {
+      "accuracy": "4/12",
+      "precision": "4/12",
+      "recall": "4/21"
     }
   },
   "agent_raw": {
@@ -28,6 +33,11 @@
         "warranted": 1,
         "contradicted": 4
       }
+    },
+    "vs_human": {
+      "accuracy": "7/12",
+      "precision": "14/33",
+      "recall": "14/21"
     }
   },
   "predictions": {
