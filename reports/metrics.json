@@ -1,0 +1,53 @@
+{
+  "llm_raw": {
+    "calls": 12,
+    "prompt_tokens": 172152,
+    "max_prompt": 15793,
+    "completion_tokens": 1375,
+    "vs_ai": {
+      "accuracy": "4/12",
+      "precision": "3/12",
+      "recall": "3/25",
+      "errors_by_gold": {
+        "warranted": 3,
+        "contradicted": 4,
+        "overclaimed": 1
+      }
+    }
+  },
+  "agent_raw": {
+    "calls": 24,
+    "prompt_tokens": 85297,
+    "max_prompt": 6669,
+    "completion_tokens": 3137,
+    "vs_ai": {
+      "accuracy": "7/12",
+      "precision": "14/33",
+      "recall": "14/25",
+      "errors_by_gold": {
+        "warranted": 1,
+        "contradicted": 4
+      }
+    }
+  },
+  "predictions": {
+    "calls": 32,
+    "prompt_tokens": 113621,
+    "max_prompt": 7274,
+    "completion_tokens": 4331
+  },
+  "claim_paraphrase": {
+    "changed": [
+      "P49_01"
+    ],
+    "evidence_same": 2,
+    "correct_before": 6,
+    "correct_after": 7
+  },
+  "article_format": {
+    "changed": [],
+    "evidence_same": 5,
+    "correct_before": 6,
+    "correct_after": 6
+  }
+}

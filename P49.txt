@@ -1,0 +1,6 @@
+§4.1, PDF p. 5|comparison|In the prompt robustness experiment, every tested model was more consistent on AGIEval than on MMLU-Pro.
+§4.1, PDF p. 5|numerical_performance|The highest consistency rate on MATH across prompt variants was 69.8%.
+§4.2, PDF p. 5|robustness|Reordering the answer choices produced accuracy spreads of 4 to 13.5 percentage points on MMLU-Pro across the tested models.
+§4.2, PDF p. 5|comparison|Higher accuracy did not always imply greater consistency in the choice-order experiments.
+§4.3, PDF p. 5|numerical_performance|With non-greedy inference on MMLU-Pro, Llama-3.1 405B had the highest consistency rate at 83.3%.
+§4.4, PDF p. 6|comparison|In the aggregated AGIEval results, Yi-1.5 34B had a wider accuracy range than Llama-3 70B.

@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciAudit · Разметка</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:0;background:#f2f5f9;color:#192e45}header{background:#122c44;color:white;padding:15px 3%;display:flex;gap:20px;align-items:center;flex-wrap:wrap}main{display:grid;grid-template-columns:42% 1fr;gap:20px;padding:2%;max-width:1600px;margin:auto}section,article{background:white;border:1px solid #dae2ea;padding:18px;border-radius:12px;margin-bottom:10px}input,textarea,select,button{font:inherit;padding:8px;border:1px solid #b2c3cf;border-radius:6px;max-width:100%}input,textarea,section select{width:100%}button{cursor:pointer;background:#00665d;color:white}a,small{color:#00665d}label{display:block;margin:13px 0 4px}h2{font-size:19px}p{white-space:pre-wrap;overflow-wrap:anywhere}#blocks{max-height:74vh;overflow:auto}#status{font-size:14px}article a{float:right} @media(max-width:850px){main{display:block}#blocks{max-height:55vh}}
+</style>
+<header><strong>SciAudit / Ручная разметка</strong><select id="paper"><option value="P49">01 · SCORE</option><option value="P50">02 · Flaw or Artifact?</option></select><span id="status"></span></header>
+<main><section><select id="claim"></select><h2 id="question"></h2><a id="location" target="_blank"></a>
+<p>Сверьте утверждение с оригиналом. Найдите подтверждающие или опровергающие данные самостоятельно. Место формулировки само по себе не доказывает вывод.</p>
+<label>Вердикт</label><select id="verdict"><option value="">Выберите вариант</option><option value="warranted">Подтверждено</option><option value="overclaimed">Вывод слишком широкий</option><option value="contradicted">Данные противоречат</option><option value="insufficient">Данных недостаточно</option></select>
+<label>Блоки через запятую</label><input id="ids" placeholder="b…"><label>Обоснование своими словами</label><textarea rows="4" id="why"></textarea>
+<label>Потраченное время в минутах</label><input type="number" min="0" step="any" id="minutes">
+<p id="message"></p><button id="download">Скачать JSONL</button>
+<p>Скачивайте файл после работы. Черновики остаются в этом браузере, если он разрешает локальное хранение.</p></section>
+<div><input id="search" placeholder="Поиск по статье, номеру блока или таблице"><p id="count"></p><div id="blocks"></div></div></main>
+<script>
+const [papers,inputs]=__DATA__;
+const el=id=>document.getElementById(id), fields=['verdict','ids','why','minutes'],key='sci-audit-v1';
+let drafts={},local=true;
+try{drafts=JSON.parse(localStorage.getItem(key)||'{}')}catch{local=false}
+const pid=()=>el('paper').value, list=()=>inputs.filter(x=>x.paper_id===pid()),current=()=>el('claim').value;
+function link(a,n){a.href='pdf/'+pid()+'.pdf#page='+n;a.target='_blank'}
+function show(){
+ let q=el('search').value.trim().toLowerCase(),box=el('blocks');box.replaceChildren();
+ for(let b of papers[pid()].blocks){
+ if(![b.bid,b.text,b.section].join(' ').toLowerCase().includes(q))continue;
+ let item=document.createElement('article'),a=document.createElement('a'),s=document.createElement('small'),p=document.createElement('p');
+ link(a,b.page);a.textContent='PDF · '+b.page;s.textContent=b.bid+' · '+b.section;p.textContent=b.text;item.append(a,s,p);box.append(item)
+ }
+ box.scrollTop=0;el('count').textContent='Найдено блоков — '+box.childElementCount
+}
+function row(x){
+ let d=drafts[x.instance_id]||{},ids=(d.ids||'').split(/[,\s]+/).filter(Boolean);
+ if(!d.verdict||!d.why?.trim()||!d.minutes||Number(d.minutes)<0)return null;
+ if((!ids.length&&d.verdict!='insufficient')||new Set(ids).size!=ids.length||ids.some(id=>!papers[pid()].blocks.some(b=>b.bid===id)))return null;
+ return {instance_id:x.instance_id,method:'manual',annotator_id:pid()==='P49'?'student_01':'student_02',reviewer_id:null,review_status:'draft',supporting_eids:ids,verdict:d.verdict,rationale:d.why.trim(),changes_from_raw:[],human_minutes:Number(d.minutes)}
+}
+function statusLine(){el('status').textContent=list().filter(row).length+' из 6 заполнено'+(local?'':' · Нет автосохранения')}
+function select(){
+ let x=list().find(x=>x.instance_id===current());
+ el('question').textContent=x.claim.text;let a=el('location');a.textContent=x.claim.source_location;link(a,x.claim.source_location.match(/p\. (\d+)/)[1]);
+ for(let k of fields)el(k).value=drafts[current()]?.[k]||'';
+ el('message').textContent='';statusLine()
+}
+function start(){el('claim').replaceChildren(...list().map(x=>new Option(x.instance_id+' · '+x.claim.claim_type,x.instance_id)));el('search').value='';select();show()}
+for(let k of fields)el(k).oninput=()=>{
+ drafts[current()]=Object.fromEntries(fields.map(f=>[f,el(f).value]));
+ try{localStorage.setItem(key,JSON.stringify(drafts))}catch{local=false}
+ statusLine();el('message').textContent=row(list().find(x=>x.instance_id===current()))?'Запись готова':'Проверьте поля и ID блоков. Без блоков допустим только ответ «Данных недостаточно».'
+};
+el('download').onclick=()=>{
+ let rows=list().map(row).filter(Boolean);
+ if(!rows.length){el('message').textContent='Сначала заполните хотя бы одну запись.';return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(rows.map(x=>JSON.stringify(x)+'\n')));a.download='manual_'+pid()+'.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);el('message').textContent='В файле только заполненные записи — '+rows.length+' из 6.'
+};
+el('paper').onchange=start;el('claim').onchange=select;el('search').oninput=show;start()
+</script></html>

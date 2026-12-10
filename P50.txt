@@ -1,0 +1,6 @@
+§3.2, PDF p. 4|comparison|On ARC-Challenge, the mean rank correlation across prompts for open-source models rose from about 0.30 with heuristics to 0.92 with LLM judging.
+§3.2, PDF p. 4|numerical_performance|The authors report a Spearman rank correlation of 0.8121 across twelve prompt templates for SimpleQA.
+§3.2, PDF p. 4|comparison|For NarrativeQA, the authors describe an increase in rank correlation from 0.40 under heuristic scoring to 0.87 under LLM judging.
+§3.3, PDF p. 4|comparison|On ARC-Challenge, switching between GPT and Gemini judges gave similar standard deviations of accuracy across prompts.
+§4, Observation 1, PDF p. 5|agreement|In the human evaluation of correctness across prompt templates, Fleiss’ kappa exceeded 0.6 for each of the six datasets.
+Appendix E, PDF p. 11|robustness|For both older models tested, LLM judging reduced the variance of accuracy across paraphrased prompts compared with heuristic scoring.
